@@ -1,0 +1,27 @@
+{
+  "img_size": 128,
+  "modo_redimension": "stretch",
+  "interpolacion": "LANCZOS",
+  "escala": "pixel/255, luego (x - media) / desviacion",
+  "media": [
+    0.6217208116250192,
+    0.5297668901814682,
+    0.41448638137622884
+  ],
+  "desviacion": [
+    0.2750182403848977,
+    0.28716570959171006,
+    0.3101012945170427
+  ],
+  "clases": [
+    "Anticucho",
+    "Arroz chaufa de pollo",
+    "Causa rellena",
+    "Cebiche de pescado",
+    "Lomo saltado con arroz"
+  ],
+  "semilla": 42,
+  "n_folds": 5,
+  "proporciones": "70/10/20 estratificado por clase",
+  "aumentacion": "solo train: volteo horizontal, giro ±12°, zoom 0.8-1.0, brillo/contraste/color ±20%"
+}

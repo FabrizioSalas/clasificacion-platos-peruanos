@@ -1,0 +1,12 @@
+streamlit>=1.40
+numpy
+pandas
+altair
+pillow
+# --- Si el modelo final es la CNN ---
+tensorflow-cpu>=2.16
+# --- Si el modelo final es el tradicional, quita la línea de tensorflow y usa estas ---
+# scikit-learn
+# scikit-image
+# opencv-python-headless
+# joblib

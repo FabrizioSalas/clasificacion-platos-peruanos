@@ -1,0 +1,2 @@
+Contenido de la carpeta modelo_final/ que genero la Fase V (Drive: PC3_fase5/modelo_final):
+modelo_final.json, preprocesamiento.json y el modelo (modelo_cnn.keras, o modelo_tradicional.joblib + representaciones.py).
