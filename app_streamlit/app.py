@@ -6,7 +6,7 @@ from PIL import Image, UnidentifiedImageError
 import clasificador as clf
 
 # ---------------- Datos del proyecto (edítalos aquí) ----------------
-INTEGRANTES = ["César Fabrizio Salas Molina", "[Chavez Ccorahua Fabricio Joaquin]", "[Romero Cuenca Mary Carmen]"]
+INTEGRANTES = ["César Fabrizio Salas Molina", "Chavez Ccorahua Fabricio Joaquin", "Romero Cuenca Mary Carmen"]
 CURSO = "Universidad Nacional Agraria La Molina (UNALM)"
 DATOS = {"imagenes": 926, "train": 643, "val": 96, "test": 187,
          "fuentes": "Roboflow Universe y Wikimedia Commons"}
@@ -14,6 +14,12 @@ UMBRAL_DUDA = 0.50          # por debajo de esta confianza la app avisa que el m
 COLOR_PRED, COLOR_RESTO = "#008a17", "#c9ccd1"
 
 st.set_page_config(page_title="Clasificador de comida peruana", page_icon="🍽️", layout="wide")
+
+# color de los porcentajes del gráfico: legible tanto en tema claro como oscuro
+try:
+    COLOR_TEXTO = "#fafafa" if st.context.theme.type == "dark" else "#31333f"
+except Exception:                       # versiones viejas de Streamlit: un gris que se lee en ambos temas
+    COLOR_TEXTO = "#8a8f98"
 
 
 @st.cache_resource(show_spinner="Cargando el modelo…")
@@ -84,7 +90,7 @@ with tab_clasif:
             barras = base.mark_bar(size=20, cornerRadiusEnd=3).encode(
                 color=alt.condition("datum.Predicho", alt.value(COLOR_PRED), alt.value(COLOR_RESTO)),
                 tooltip=["Plato", alt.Tooltip("Probabilidad:Q", format=".1%")])
-            texto = base.mark_text(align="left", dx=4).encode(text=alt.Text("Probabilidad:Q", format=".0%"))
+            texto = base.mark_text(align="left", dx=4, color=COLOR_TEXTO).encode(text=alt.Text("Probabilidad:Q", format=".0%"))
             st.altair_chart((barras + texto).properties(width="container", height=210), theme=None)
             with st.expander("Ver tabla y lo que realmente 've' el modelo"):
                 st.dataframe(df[["Plato", "Probabilidad"]].style.format({"Probabilidad": "{:.1%}"}), hide_index=True)
